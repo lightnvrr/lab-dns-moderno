@@ -210,8 +210,11 @@ O `analisar.py` gerou de novo o `cache_frio_quente.png`. O `resumo.csv`, o `medi
 
 ![Cache frio x quente](../../medicao/dados/cache_frio_quente.png)
 
-*As barras cinza são a primeira consulta de cada nome (cache frio). As do cache quente ficam em
-torno de 2 ms e, nessa escala, praticamente não aparecem: essa é a diferença que o cache faz.*
+*As barras cinza são a primeira consulta de cada nome (cache frio), e as roxas, a segunda (cache
+quente), com o valor em ms escrito em cima. O eixo está em escala logarítmica: cada linha vale 10
+vezes a de baixo (1, 10, 100, 1000 ms). Por isso a barra cinza parece só um pouco mais alta, mas
+é de 163 vezes (`ufrn.br`) a 2.017 vezes (`ufrj.br`) maior. Numa escala comum, as barras do cache quente, de uns 2 ms, ficariam
+com menos de 1 pixel de altura e sumiriam do gráfico.*
 
 ## 7. Arquivos gerados
 
