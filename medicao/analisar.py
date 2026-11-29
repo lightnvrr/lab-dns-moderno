@@ -8,6 +8,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")  # gera arquivos de imagem sem precisar de tela
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import pandas as pd
 
 DADOS = Path(__file__).parent / "dados"
@@ -55,11 +56,18 @@ if arq_cache.exists():
     pares = cache.pivot(index="nome", columns="cache", values="ms").dropna()
     fig, ax = plt.subplots(figsize=(8, 5))
     x = range(len(pares))
-    ax.bar([i - 0.2 for i in x], pares["frio"], width=0.4, label="1ª consulta (cache frio)", color="#9aa5b1")
-    ax.bar([i + 0.2 for i in x], pares["quente"], width=0.4, label="2ª consulta (cache quente)", color="#5B3FA0")
+    frio = ax.bar([i - 0.2 for i in x], pares["frio"], width=0.4, label="1ª consulta (cache frio)", color="#9aa5b1")
+    quente = ax.bar([i + 0.2 for i in x], pares["quente"], width=0.4, label="2ª consulta (cache quente)", color="#5B3FA0")
+    # Escala logarítmica: o cache quente (uns 2 ms) e o frio (centenas de ms) aparecem juntos.
+    # Numa escala linear, as barras do cache quente ficam com menos de 1 pixel de altura.
+    ax.set_yscale("log")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.bar_label(frio, fmt="%.0f", fontsize=8, padding=2)
+    ax.bar_label(quente, fmt="%.1f", fontsize=8, padding=2)
+    ax.set_ylim(top=ax.get_ylim()[1] * 2)  # espaço para os números em cima das barras
     ax.set_xticks(list(x))
     ax.set_xticklabels(pares.index, rotation=30, ha="right")
-    ax.set_ylabel("latência (ms)")
+    ax.set_ylabel("latência (ms, escala logarítmica)")
     ax.set_title("O cache em ação: a mesma pergunta, duas vezes seguidas")
     ax.legend(frameon=False)
     ax.grid(axis="y", alpha=0.3)
