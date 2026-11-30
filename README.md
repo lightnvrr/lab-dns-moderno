@@ -3,7 +3,7 @@
 Um mini provedor de DNS em Docker que mostra, funcionando, os conceitos do seminário **DNS Moderno**: DNSSEC, envenenamento de cache, DNS over TLS (DoT), DNS over HTTPS (DoH), DNS protetivo, cache, GeoDNS e anycast.
 
 **Disciplina:** Tópicos em Redes de Computadores, Ciência da Computação, UFAL Campus Arapiraca
-**Autoras:** Jamily Barbosa de Oliveira e Sarah Maria Rocha de Oliveira
+**Autoras:** Jamily Barbosa de Oliveira e Sarah Maria Rocha de Oliveira  
 **Vídeo de apresentação:** [youtu.be/AgRCOhg7qmI](https://youtu.be/AgRCOhg7qmI)
 
 ---
